@@ -737,8 +737,7 @@
 	"hinagata": {
 		"prefix": "hinagata",
 		"body": [
-			"// Pre-contest library:",
-			"// https://github.com/rinrion/cp-library",
+			"// Pre-contest library: https://github.com/rinrion/cp-library",
 			"#include <bits/stdc++.h>",
 			"#include <atcoder/all>",
 			"using namespace std;",
@@ -1311,6 +1310,18 @@
       "struct Edge {",
       "    int to;   // 終点",
       "    ll w;     // 重み",
+			"",
+			"    bool operator == (const Edge& other) const {",
+			"      return (to == other.to && w == other.w);",
+			"    }",
+			"",
+			"    bool operator != (const Edge& other) const {",
+		  "      return !(*this == other);",
+			"    }",
+			"",
+			"    bool operator < (const Edge& other) const {",
+			"      return tie(to, w) < tie(other.to, other.w);",
+			"    }",
       "};",
       "",
       "vector<ll> dijkstra(int start,/*int goal,*/ const vector<vector<Edge>>& g){",
@@ -1336,7 +1347,8 @@
       "    }",
       "",
       "    return dist; ",
-      "}"
+      "}",
+			""
     ],
     "description": "ダイクストラ法（単一始点最短距離）"
   },
@@ -2464,5 +2476,7 @@
 			],
 			"description": "区間最小値を取得・更新するセグメントツリー（ll型）"
 	},
+
+
 
 }
