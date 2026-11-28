@@ -1,6 +1,6 @@
-{
-	// cpp-snippets
-	
+// cpp-snippets
+
+{	
 	////////////////////////////////////////////////
 	//  in_out
 	////////////////////////////////////////////////
@@ -882,44 +882,78 @@
 			"description": "Check if a single integer n is prime (true/false)"
 	},
 
-	
 	"Factorize Function": {
-  "prefix": "soinsubunkai",
-  "body": [
-		"// 素因数とその指数のpairの配列",
-    "vector<pair<ll, ll>> factorize(ll n) {",
-    "    ll limit = sqrt(n) + 1;",
-    "    vector<bool> is_prime(limit + 1, true);",
-    "    is_prime[0] = is_prime[1] = false;",
-    "",
-    "    for (ll i = 2; i * i <= limit; i++) {",
-    "        if (!is_prime[i]) continue;",
-    "        for (ll j = i * i; j <= limit; j += i) {",
-    "            is_prime[j] = false;",
-    "        }",
-    "    }",
-    "",
-    "    vector<ll> primes;",
-    "    for (ll i = 2; i <= limit; i++) {",
-    "        if (is_prime[i]) primes.push_back(i);",
-    "    }",
-    "",
-    "    vector<pair<ll, ll>> res;",
-    "    for (ll p : primes) {",
-    "        if (p * p > n) break;",
-    "        if (n % p != 0) continue;",
-    "        ll cnt = 0;",
-    "        while (n % p == 0) {",
-    "            n /= p;",
-    "            cnt++;",
-    "        }",
-    "        res.push_back({p, cnt});",
-    "    }",
-    "    if (n > 1) res.push_back({n, 1});",
-    "    return res;",
-    "}"
-  ],
-  "description": "Return the prime factorization of n as vector<pair<prime, exponent>>."
+		"prefix": "soinsubunkai",
+		"body": [
+			"// 素因数を重複なしで昇順に並べた配列",
+			"vector<long long> factorize(ll n) {",
+			"    ll limit = sqrt(n) + 1;",
+			"    vector<bool> is_prime(limit + 1, true);",
+			"    is_prime[0] = is_prime[1] = false;",
+			"",
+			"    for (ll i = 2; i * i <= limit; i++) {",
+			"        if (!is_prime[i]) continue;",
+			"        for (ll j = i * i; j <= limit; j += i) {",
+			"            is_prime[j] = false;",
+			"        }",
+			"    }",
+			"",
+			"    vector<ll> primes;",
+			"    for (ll i = 2; i <= limit; i++) {",
+			"        if (is_prime[i]) primes.push_back(i);",
+			"    }",
+			"",
+			"    vector<long long> res;",
+			"    for (ll p : primes) {",
+			"        if (p * p > n) break;",
+			"        if (n % p != 0) continue;",
+			"        res.push_back(p);",
+			"        while (n % p == 0) n /= p;",
+			"    }",
+			"    if (n > 1) res.push_back(n);",
+			"    return res;",
+			"}"
+		],
+		"description": "Return the distinct prime factors of n as vector<long long> in ascending order."
+	},
+
+	"Factorize Function_pair": {
+		"prefix": "soinsubunkai_pair",
+		"body": [
+			"// 素因数とその指数のpairの配列",
+			"vector<pair<ll, ll>> factorize_pair(ll n) {",
+			"    ll limit = sqrt(n) + 1;",
+			"    vector<bool> is_prime(limit + 1, true);",
+			"    is_prime[0] = is_prime[1] = false;",
+			"",
+			"    for (ll i = 2; i * i <= limit; i++) {",
+			"        if (!is_prime[i]) continue;",
+			"        for (ll j = i * i; j <= limit; j += i) {",
+			"            is_prime[j] = false;",
+			"        }",
+			"    }",
+			"",
+			"    vector<ll> primes;",
+			"    for (ll i = 2; i <= limit; i++) {",
+			"        if (is_prime[i]) primes.push_back(i);",
+			"    }",
+			"",
+			"    vector<pair<ll, ll>> res;",
+			"    for (ll p : primes) {",
+			"        if (p * p > n) break;",
+			"        if (n % p != 0) continue;",
+			"        ll cnt = 0;",
+			"        while (n % p == 0) {",
+			"            n /= p;",
+			"            cnt++;",
+			"        }",
+			"        res.push_back({p, cnt});",
+			"    }",
+			"    if (n > 1) res.push_back({n, 1});",
+			"    return res;",
+			"}"
+		],
+		"description": "Return the prime factorization of n as vector<pair<prime, exponent>>."
 	},
 		
 	"manhattan_distance":{
@@ -1451,8 +1485,61 @@
 		],
 		"description": "getMoveCell "
 	},
-	
-  "struct": {
+
+  "struct 2 members": {
+    "prefix": "struct2",
+    "body": [
+      "struct ${1:xxx} {",
+      "\t${2:int} ${3:i};",
+      "\t${4:int} ${5:j};",
+      "\t${1}(${2} ${3}_, ${4} ${5}_) : ${3}(${3}_), ${5}(${5}_) {} // 引数で初期化",
+      "\t${1}() : ${3}(), ${5}() {} // 0で初期化",
+      "",
+      "\tbool operator == (const ${1}& other) const {",
+      "\t\treturn (${3} == other.${3} && ${5} == other.${5});",
+      "\t}",
+      "",
+      "\tbool operator != (const ${1}& other) const {",
+      "\t\treturn !(*this == other);",
+      "\t}",
+      "",
+      "\tbool operator < (const ${1}& other) const {",
+      "\t\treturn tie(${3}, ${5}) < tie(other.${3}, other.${5});",
+      "\t}",
+      "};",
+      "$0"
+    ],
+    "description": "struct with 2 members and comparison operators"
+  },
+
+  "struct 3 members": {
+    "prefix": "struct3",
+    "body": [
+      "struct ${1:xxx} {",
+      "\t${2:int} ${3:x};",
+      "\t${4:int} ${5:y};",
+      "\t${6:int} ${7:z};",
+      "\t${1}(${2} ${3}_, ${4} ${5}_, ${6} ${7}_) : ${3}(${3}_), ${5}(${5}_), ${7}(${7}_) {} // 引数で初期化",
+      "\t${1}() : ${3}(), ${5}(), ${7}() {} // 0で初期化",
+      "",
+      "\tbool operator == (const ${1}& other) const {",
+      "\t\treturn (${3} == other.${3} && ${5} == other.${5} && ${7} == other.${7});",
+      "\t}",
+      "",
+      "\tbool operator != (const ${1}& other) const {",
+      "\t\treturn !(*this == other);",
+      "\t}",
+      "",
+      "\tbool operator < (const ${1}& other) const {",
+      "\t\treturn tie(${3}, ${5}, ${7}) < tie(other.${3}, other.${5}, other.${7});",
+      "\t}",
+      "};",
+      "$0"
+    ],
+    "description": "struct with 3 members and comparison operators"
+  },
+
+	"struct": {
     "prefix": "struct",
     "body": [
       "struct $1 {",
