@@ -2564,6 +2564,52 @@
 			"description": "区間最小値を取得・更新するセグメントツリー（ll型）"
 	},
 
+  "yakinamashi": {
+    "prefix": "yakinamashi",
+    "description": "焼きなまし(差分計算+undo方式)。事前に now, timeLimit, startTemp, endTemp, elapsed(), rndDouble() が必要",
+    "body": [
+      "ll score = ${1:0};\t// 現在のスコア 悪化を採用している場合もあり",
+      "${2:int} state${3:};\t// 現在のスコアの状態 出力データは必要なときのみ保存",
+      "",
+      "ll scoreBest = score; // 最高スコア 初期解のスコアにしておく",
+      "${2:int} answerBest = ${4:state}; // 最高スコアの出力データ 初期解の状態",
+      "",
+      "double temp = startTemp;",
+      "",
+      "ll cnt = 0;",
+      "for(;; cnt++){",
+      "\tif((cnt & 127) == 0){",
+      "\t\tnow = elapsed(); // 時間計測",
+      "\t\tif(now >= timeLimit) break;",
+      "\t\ttemp = startTemp + (endTemp - startTemp) * now / timeLimit; // 温度計算",
+      "\t}",
+      "",
+      "\t// 状態を変更(undo用に必要な情報を控える)",
+      "\t$5",
+      "",
+      "\t// スコアの差分deltaを計算する(+が改善。最小化なら 変更前-変更後)",
+      "\tll delta = ${6:0};",
+      "\t// 差分の計算",
+      "",
+      "\tif(delta >= 0 || delta >= temp * log(rndDouble())){",
+      "\t\tscore += delta; // 差分をスコアに加算",
+      "",
+      "\t\t// 最高スコアを更新したらスコアと出力データを保存",
+      "\t\tif(score > scoreBest){",
+      "\t\t\tscoreBest = score;",
+      "\t\t\t// 最終出力用のデータを保存",
+      "\t\t\t$7",
+      "\t\t}",
+      "\t}",
+      "\telse{",
+      "\t\t// 不採用 変更前のデータに戻す",
+      "\t\t$8",
+      "\t}",
+      "}",
+      "cerr << cnt << \" \" << scoreBest << endl;",
+      "$0"
+    ]
+  },	
 
 
 }
