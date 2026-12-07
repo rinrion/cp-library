@@ -57,7 +57,7 @@
 	},
 
 	"cinvec2":{
-		"prefix": "cnv2",
+		"prefix": "cnv{a,b}",
 		"body": [
 			"v$1 $2($3), $4($3);",
 			"rep(i, 0, $3){",
@@ -68,7 +68,7 @@
 	},
 
 	"cinvec22":{
-		"prefix": "cnv22",
+		"prefix": "cnv{a}{b}",
 		"body": [
 			"v$1 $2($3), $4($5);",
 			"rep(i, 0, $3){",
@@ -136,110 +136,13 @@
 	},
 
 	// デバッグ出力
-	"debug1":{
-		"prefix": "db1_h",
+	"icecream":{
+		"prefix": "dbicecream",
 		"body": [
-			"debug1($1, \"$1\");",
+			"IC($1);",
 			""
 		],
-		"description": "debug_1_heu"
-	},
-
-	// デバッグ出力
-	"debug_0":{
-		"prefix": "db01",
-		"body": [
-			"cerr <<\"$1: \"<< $1 << '\\n' ;$0"
-		],
-		"description": "debug_01"
-	},
-
-	"debug_02":{
-		"prefix": "db02",
-		"body": [
-			"cerr <<\"$1: \"<< $1 <<\" $2: \"<< $2 << '\\n' ;$0"
-		],
-		"description": "debug_02"
-	},
-
-	"debug_03":{
-		"prefix": "db03",
-		"body": [
-			"cerr <<\"$1: \"<< $1 << \" $2: \"<< $2 << \" $3: \"<< $3 << '\\n' ;$0"
-		],
-		"description": "debug_03"
-	},
-
-	"debug_1":{
-		"prefix": "db1",
-		"body": [
-			"cerr <<\"$1:\\n\";",
-			"for (auto x: $1) {cerr << x$2 <<\" \";} cerr << '\\n' ;"
-		],
-		"description": "debug_1"
-	},
-
-	"debug_1_map<key,val>":{
-		"prefix": "db1map<key,val>",
-		"body": [
-			"cerr <<\"$1:\\n\";",
-			"for (auto [key,val]: $1) {cerr << key<<\":\"<<val<<'\\n' ;};"
-		],
-		"description": "debug_1_map<key,val>"
-	},
-
-	"debug_1_map<key,vector>":{
-		"prefix": "db1map<key,vector>",
-		"body": [
-			"cerr <<\"$1:\\n\";",
-			"for (auto [key,vec]: $1) {",
-			"  cerr << key<<\":{\";",
-			"  for (auto x: vec) cerr << x$2 <<\",\";",
-			"  cerr <<\"}\\n\";",
-			"} cerr << '\\n' ;"
-		],
-		"description": "debug_1_map<key,vector>"
-	},
-
-	"debug_1_pair":{
-		"prefix": "db1p",
-		"body": [
-			"cerr <<\"$1:\\n\";",
-			"for (auto x: $1) {cerr <<\"(\"<< x.first <<\",\"<< x.second <<\")\";} cerr << '\\n' ;"
-		],
-		"description": "debug_1"
-	},
-
-	"debug_2":{
-		"prefix": "db2",
-		"body": [
-			"cerr <<\"$1:\\n\";",
-			"for (auto x: $1){for (auto y: x) cerr << y$2 <<\" \";cerr << '\\n' ;}cerr << '\\n' ;"
-		],
-		"description": "debug_2"
-	},
-
-	"debug_3":{
-		"prefix": "db3",
-		"body": [
-			"cerr <<\"$1:\\n\";",
-			"for (auto x: $1){",
-			"  for (auto y: x){",
-			"    for (auto z: y){",
-			"      cerr << z$2 <<\" \";",
-			"    }cerr << '\\n' ; ",
-			"  }cerr << '\\n' ; ",
-			"}"
-		],
-		"description": "debug_3"
-	},
-
-	"debug_line":{
-		"prefix": "dbl",
-		"body": [
-			"cerr << \"line \" << __LINE__ << \" is OK\\n\" ; "
-		],
-		"description": "debug_line"
+		"description": "icecream"
 	},
 
 	"debug_n":{
@@ -247,7 +150,7 @@
 		"body": [
 			"cerr << '\\n' ;"
 		],
-		"description": "debug_n"
+		"description": "cerr 改行"
 	},
 
 	"debug_commnet":{
@@ -255,8 +158,113 @@
 		"body": [
 			"cerr << \"$1\\n\" ;"
 		],
-		"description": "debug_commnet"
+		"description": "cerr コメント"
 	},
+
+	"debug_vector<point>":{
+		"prefix": "db1p",
+		"body": [
+			"cerr <<\"vector<point>$1:\\n\";",
+			"for (auto x: $1) {cerr <<\"(\"<< x.i <<\",\"<< x.j <<\")\";} cerr << '\\n' ;"
+		],
+		"description": "cerr vector<point>"
+	},
+
+	// "debug_0":{
+	// 	"prefix": "db01",
+	// 	"body": [
+	// 		"cerr <<\"$1: \"<< $1 << '\\n' ;$0"
+	// 	],
+	// 	"description": "debug_01"
+	// },
+
+	// "debug_02":{
+	// 	"prefix": "db02",
+	// 	"body": [
+	// 		"cerr <<\"$1: \"<< $1 <<\" $2: \"<< $2 << '\\n' ;$0"
+	// 	],
+	// 	"description": "debug_02"
+	// },
+
+	// "debug_03":{
+	// 	"prefix": "db03",
+	// 	"body": [
+	// 		"cerr <<\"$1: \"<< $1 << \" $2: \"<< $2 << \" $3: \"<< $3 << '\\n' ;$0"
+	// 	],
+	// 	"description": "debug_03"
+	// },
+
+	// "debug_1":{
+	// 	"prefix": "db1",
+	// 	"body": [
+	// 		"cerr <<\"$1:\\n\";",
+	// 		"for (auto x: $1) {cerr << x$2 <<\" \";} cerr << '\\n' ;"
+	// 	],
+	// 	"description": "debug_1"
+	// },
+
+	// "debug_1_map<key,val>":{
+	// 	"prefix": "db1map<key,val>",
+	// 	"body": [
+	// 		"cerr <<\"$1:\\n\";",
+	// 		"for (auto [key,val]: $1) {cerr << key<<\":\"<<val<<'\\n' ;};"
+	// 	],
+	// 	"description": "debug_1_map<key,val>"
+	// },
+
+	// "debug_1_map<key,vector>":{
+	// 	"prefix": "db1map<key,vector>",
+	// 	"body": [
+	// 		"cerr <<\"$1:\\n\";",
+	// 		"for (auto [key,vec]: $1) {",
+	// 		"  cerr << key<<\":{\";",
+	// 		"  for (auto x: vec) cerr << x$2 <<\",\";",
+	// 		"  cerr <<\"}\\n\";",
+	// 		"} cerr << '\\n' ;"
+	// 	],
+	// 	"description": "debug_1_map<key,vector>"
+	// },
+
+	// "debug_1_pair":{
+	// 	"prefix": "db1p",
+	// 	"body": [
+	// 		"cerr <<\"$1:\\n\";",
+	// 		"for (auto x: $1) {cerr <<\"(\"<< x.first <<\",\"<< x.second <<\")\";} cerr << '\\n' ;"
+	// 	],
+	// 	"description": "debug_1"
+	// },
+
+	// "debug_2":{
+	// 	"prefix": "db2",
+	// 	"body": [
+	// 		"cerr <<\"$1:\\n\";",
+	// 		"for (auto x: $1){for (auto y: x) cerr << y$2 <<\" \";cerr << '\\n' ;}cerr << '\\n' ;"
+	// 	],
+	// 	"description": "debug_2"
+	// },
+
+	// "debug_3":{
+	// 	"prefix": "db3",
+	// 	"body": [
+	// 		"cerr <<\"$1:\\n\";",
+	// 		"for (auto x: $1){",
+	// 		"  for (auto y: x){",
+	// 		"    for (auto z: y){",
+	// 		"      cerr << z$2 <<\" \";",
+	// 		"    }cerr << '\\n' ; ",
+	// 		"  }cerr << '\\n' ; ",
+	// 		"}"
+	// 	],
+	// 	"description": "debug_3"
+	// },
+
+	// "debug_line":{
+	// 	"prefix": "dbl",
+	// 	"body": [
+	// 		"cerr << \"line \" << __LINE__ << \" is OK\\n\" ; "
+	// 	],
+	// 	"description": "debug_line"
+	// },
 
 	// 繰り返し
 
@@ -739,6 +747,11 @@
 		"body": [
 			"// Pre-contest library: https://github.com/rinrion/cp-library",
 			"#include <bits/stdc++.h>",
+			"#ifdef LOCAL",
+			"#include <icecream.hpp>",
+			"#else",
+			"#define IC(...) (void)0",
+			"#endif",
 			"#include <atcoder/all>",
 			"using namespace std;",
 			"using namespace atcoder;",
