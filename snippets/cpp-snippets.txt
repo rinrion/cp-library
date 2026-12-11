@@ -757,23 +757,24 @@
 			"using namespace atcoder;",
 			"using ll = long long;",
 			"using ull = unsigned long long;",
-			"using vi = vector<int>;",
-			"using vvi = vector<vi>;",
+			"// using vi = vector<int>;",
+			"// using vvi = vector<vi>;",
 			"using vl = vector<ll>;",
 			"using vvl = vector<vl>;",
 			"using vs = vector<string>;",
-			"using pi = pair<int, int>;",
 			"using pl = pair<ll, ll>;",
-			"using vpi = vector<pair<int, int>>;",
-			"using vpl = vector<pair<ll, ll>>;",
-			"#define rep(i, s, n) for (int i = (s); i < (int)(n); ++i)",
-			"#define repr(i, s, n) for (int i = (s); i >= (int)(n); --i)",
-			"#define sz(x) ((int)(x).size())",
-			"template<typename T> bool chmin(T& a, T b){if(a > b){a = b; return true;} return false;}",
-			"template<typename T> bool chmax(T& a, T b){if(a < b){a = b; return true;} return false;}",
+			"#define rep(i, s, n) for (ll i = (s); i < (ll)(n); ++i)",
+			"#define repr(i, s, n) for (ll i = (s); i >= (ll)(n); --i)",
+			"#define sz(x) ((ll)(x).size())",
+			"template<typename T> bool chmin(T& a, const type_identity_t<T>& b){if(a > b){a = b; return true;} return false;}",
+			"template<typename T> bool chmax(T& a, const type_identity_t<T>& b){if(a < b){a = b; return true;} return false;}",
 			"auto _ = []{ios::sync_with_stdio(false); cin.tie(nullptr); return 0;}();",
-			"const int INFI = 1 << 30;",
-			"const ll INFL = 1LL << 62;",
+			"const int INFI = (1 << 30) - 1;",
+			"const ll INFL = (1LL << 62) - 1;",
+			"// using mint = modint998244353;",
+			"// using mint = modint1000000007;",
+			"// using vm = vector<mint>;",
+			"// using vvm = vector<vm>;",
 			"",
 			"int main() {",
 			"  $0",
@@ -1007,17 +1008,17 @@
 		"description": "切り上げ"
 	},
 
-	"modint":{
-		"prefix": "modint",
-		"body":[
-			"using mint = modint998244353;${1:main関数の前}",
-			"//\tusing mint = modint1000000007;", 
-			"//\tmint ${2:変数名}; // 宣言 ", 
-			"//\tcout << ${2:変数名}.val() << '\\n';",
-			""
-		],
-		"description": "modint"
-	},
+	// "modint":{
+	// 	"prefix": "modint",
+	// 	"body":[
+	// 		"using mint = modint998244353;${1:main関数の前}",
+	// 		"//\tusing mint = modint1000000007;", 
+	// 		"//\tmint ${2:変数名}; // 宣言 ", 
+	// 		"//\tcout << ${2:変数名}.val() << '\\n';",
+	// 		""
+	// 	],
+	// 	"description": "modint"
+	// },
 
 	"chmin":{
 		"prefix": "chmin",
