@@ -48,7 +48,7 @@
 	"cinvec":{
 		"prefix": "cnv",
 		"body": [
-			"v$1 $2 ($3);",
+			"$1 $2 ($3);",
 			"rep(i, 0, $3){",
 			"  cin >> $2[i];",
 		  "}$0"
@@ -59,7 +59,7 @@
 	"cinvec2":{
 		"prefix": "cnv{a,b}",
 		"body": [
-			"v$1 $2($3), $4($3);",
+			"$1 $2($3), $4($3);",
 			"rep(i, 0, $3){",
 			"  cin >> $2[i] >> $4[i];",
 		  "}$0"
@@ -70,7 +70,7 @@
 	"cinvec22":{
 		"prefix": "cnv{a}{b}",
 		"body": [
-			"v$1 $2($3), $4($5);",
+			"$1 $2($3), $4($5);",
 			"rep(i, 0, $3){",
 			"  cin >> $2[i];",
 		  "}",
@@ -766,9 +766,9 @@
 			"#define rep(i, s, n) for (ll i = (s); i < (ll)(n); ++i)",
 			"#define repr(i, s, n) for (ll i = (s); i >= (ll)(n); --i)",
 			"#define sz(x) ((ll)(x).size())",
-			"template<typename T> bool chmin(T& a, const type_identity_t<T>& b){if(a > b){a = b; return true;} return false;}",
-			"template<typename T> bool chmax(T& a, const type_identity_t<T>& b){if(a < b){a = b; return true;} return false;}",
-			"auto _ = []{ios::sync_with_stdio(false); cin.tie(nullptr); return 0;}();",
+			"template<typename T> struct type_id { using type = T; };",
+			"template<typename T> bool chmin(T& a, const typename type_id<T>::type& b){if(a > b){a = b; return true;} return false;}",
+			"template<typename T> bool chmax(T& a, const typename type_id<T>::type& b){if(a < b){a = b; return true;} return false;}",			"auto _ = []{ios::sync_with_stdio(false); cin.tie(nullptr); return 0;}();",
 			"const int INFI = (1 << 30) - 1;",
 			"const ll INFL = (1LL << 62) - 1;",
 			"// using mint = modint998244353;",
