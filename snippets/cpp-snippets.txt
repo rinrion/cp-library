@@ -137,10 +137,9 @@
 
 	// デバッグ出力
 	"icecream":{
-		"prefix": "dbicecream",
+		"prefix": "ic",
 		"body": [
-			"IC($1);",
-			""
+			"IC($1);$0"
 		],
 		"description": "icecream"
 	},
@@ -757,12 +756,11 @@
 			"using namespace atcoder;",
 			"using ll = long long;",
 			"using ull = unsigned long long;",
-			"// using vi = vector<int>;",
-			"// using vvi = vector<vi>;",
 			"using vl = vector<ll>;",
 			"using vvl = vector<vl>;",
 			"using vs = vector<string>;",
 			"using pl = pair<ll, ll>;",
+			"using vp = vector<pl>;",
 			"#define rep(i, s, n) for (ll i = (s); i < (ll)(n); ++i)",
 			"#define repr(i, s, n) for (ll i = (s); i >= (ll)(n); --i)",
 			"#define sz(x) ((ll)(x).size())",
@@ -2035,27 +2033,46 @@
 		],
 		"description": "DFS with sum aggregation"
 	},
-	"DFS backtracking": {
-		"prefix": "dfsBack",
+
+	"DFS 場所から進む（グラフ・グリッド）": {
+		"prefix": "dfs_backtrack_move",
+		"description": "DFS全列挙: 今いる場所から隣へ進む（印を付けて戻す）",
 		"body": [
-			"void dfs(/*現在の状態を表す引数*/) {",
-			"\tif (/*終了条件*/) {",
-			"\t\t/*答えを更新*/",
+			"// DFS全列挙: 今いる場所から隣へ進む（印を付けて戻す）",
+			"void dfs(int now, ${1:int depth}) {",
+			"\tseen[now] = 1; // 訪問済みにする",
+			"\tif (${2:/*終了条件*/}) {",
+			"\t\t${3:/*答えを更新*/} // returnを入れない(seen[now]=1が残ってしまう)",
+			"\t}",
+			"else {",
+			"\t\tfor (${4:/*次に進める場所*/}) {",
+			"\t\t\tif (${5:seen[nx]}) continue; // 使えない場合はスキップ",
+			"\t\t\tdfs(nx, ${6:depth + 1});",
+			"\t\t}",
+			"\t}",
+			"\tseen[now] = 0; // 訪問済みを戻す",
+			"}"
+		]
+	},
+
+	"DFS 選択肢から選ぶ（順列・組合せ・割り当て）": {
+		"prefix": "dfs_backtrack_pick",
+		"description": "DFS全列挙: 選択肢から1つずつ選ぶ（選んで再帰して戻す）",
+		"body": [
+			"// DFS全列挙: 選択肢から1つずつ選ぶ（選んで再帰して戻す）",
+			"void dfs(int depth, ${1:/*状態*/}) {",
+			"\tif (${2:/*終了条件*/}) { // 全部決まった",
+			"\t\t${3:/*答えを更新*/}",
 			"\t\treturn;",
 			"\t}",
-			"",
-			"\tfor (/*候補を順に調べる*/) {",
-			"\t\tif (/*選べない候補*/) continue;",
-			"",
-			"\t\t/*候補を選んで状態を更新*/",
-			"",
-			"\t\tdfs(/*更新後の状態*/);",
-			"",
-			"\t\t/*選んだ候補を取り消して状態を戻す*/",
+			"\tfor (${4:/*今選べるもの*/}) {",
+			"\t\tif (${5:used[x]}) continue; // 枝刈り・使用済み判定",
+			"\t\tused[x] = true; // 選ぶ",
+			"\t\tdfs(depth + 1, ${6:/*次の状態*/});",
+			"\t\tused[x] = false; // 戻す",
 			"\t}",
 			"}"
-		],
-		"description": "DFS with backtracking"
+		]
 	},
 
 	"DP 1D": {
