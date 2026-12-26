@@ -24,3 +24,13 @@ echo "done: $N cases"
 
 grep "^Score" out_score.txt | awk '{s+=$3; n++} END {if (n>0) print "total:", s, "avg:", s/n, "cases:", n; else print "no score"}' | tee out_score.txt
 grep "^time" out_score.txt | awk '{if ($2>m) m=$2} END {print "max time:", m}' | tee -a out_score.txt
+
+////////////////////////////////////////////////
+	AHC time
+////////////////////////////////////////////////
+
+chrono::steady_clock::time_point tStart; 
+inline double elapsed() { // ms
+	return chrono::duration<double, milli>(chrono::steady_clock::now() - tStart).count();
+}
+

@@ -161,12 +161,21 @@
 	},
 
 	"debug_vector<point>":{
-		"prefix": "db1p",
+		"prefix": "db1point",
 		"body": [
 			"cerr <<\"vector<point>$1:\\n\";",
 			"for (auto x: $1) {cerr <<\"(\"<< x.i <<\",\"<< x.j <<\")\";} cerr << '\\n' ;"
 		],
 		"description": "cerr vector<point>"
+	},
+
+	"debug_2_modint":{
+		"prefix": "db2_modint",
+		"body": [
+			"cerr <<\"$1:\\n\";",
+			"for (auto x: $1){for (auto y: x) cerr << y.val() <<\" \";cerr << '\\n' ;}cerr << '\\n' ;"
+		],
+		"description": "debug_2"
 	},
 
 	// "debug_0":{
