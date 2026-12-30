@@ -178,101 +178,109 @@
 		"description": "debug_2"
 	},
 
-	// "debug_0":{
-	// 	"prefix": "db01",
-	// 	"body": [
-	// 		"cerr <<\"$1: \"<< $1 << '\\n' ;$0"
-	// 	],
-	// 	"description": "debug_01"
-	// },
+	"debug_01_point":{
+		"prefix": "db01_point",
+		"body": [
+			"cerr <<\"$1: \"<< $1.i <<\",\"<< $1.j << '\\n' ;$0"
+		],
+		"description": "debug_01_point"
+	},
 
-	// "debug_02":{
-	// 	"prefix": "db02",
-	// 	"body": [
-	// 		"cerr <<\"$1: \"<< $1 <<\" $2: \"<< $2 << '\\n' ;$0"
-	// 	],
-	// 	"description": "debug_02"
-	// },
+	"debug_0":{
+		"prefix": "db01",
+		"body": [
+			"cerr <<\"$1: \"<< $1 << '\\n' ;$0"
+		],
+		"description": "debug_01"
+	},
 
-	// "debug_03":{
-	// 	"prefix": "db03",
-	// 	"body": [
-	// 		"cerr <<\"$1: \"<< $1 << \" $2: \"<< $2 << \" $3: \"<< $3 << '\\n' ;$0"
-	// 	],
-	// 	"description": "debug_03"
-	// },
+	"debug_02":{
+		"prefix": "db02",
+		"body": [
+			"cerr <<\"$1: \"<< $1 <<\" $2: \"<< $2 << '\\n' ;$0"
+		],
+		"description": "debug_02"
+	},
 
-	// "debug_1":{
-	// 	"prefix": "db1",
-	// 	"body": [
-	// 		"cerr <<\"$1:\\n\";",
-	// 		"for (auto x: $1) {cerr << x$2 <<\" \";} cerr << '\\n' ;"
-	// 	],
-	// 	"description": "debug_1"
-	// },
+	"debug_03":{
+		"prefix": "db03",
+		"body": [
+			"cerr <<\"$1: \"<< $1 << \" $2: \"<< $2 << \" $3: \"<< $3 << '\\n' ;$0"
+		],
+		"description": "debug_03"
+	},
 
-	// "debug_1_map<key,val>":{
-	// 	"prefix": "db1map<key,val>",
-	// 	"body": [
-	// 		"cerr <<\"$1:\\n\";",
-	// 		"for (auto [key,val]: $1) {cerr << key<<\":\"<<val<<'\\n' ;};"
-	// 	],
-	// 	"description": "debug_1_map<key,val>"
-	// },
+	"debug_1":{
+		"prefix": "db1",
+		"body": [
+			"cerr <<\"$1:\\n\";",
+			"for (auto x: $1) {cerr << x$2 <<\" \";} cerr << '\\n' ;"
+		],
+		"description": "debug_1"
+	},
 
-	// "debug_1_map<key,vector>":{
-	// 	"prefix": "db1map<key,vector>",
-	// 	"body": [
-	// 		"cerr <<\"$1:\\n\";",
-	// 		"for (auto [key,vec]: $1) {",
-	// 		"  cerr << key<<\":{\";",
-	// 		"  for (auto x: vec) cerr << x$2 <<\",\";",
-	// 		"  cerr <<\"}\\n\";",
-	// 		"} cerr << '\\n' ;"
-	// 	],
-	// 	"description": "debug_1_map<key,vector>"
-	// },
+	"debug_1_map<key,val>":{
+		"prefix": "db1map<key,val>",
+		"body": [
+			"cerr <<\"$1:\\n\";",
+			"for (auto [key,val]: $1) {cerr << key<<\":\"<<val<<'\\n' ;};"
+		],
+		"description": "debug_1_map<key,val>"
+	},
 
-	// "debug_1_pair":{
-	// 	"prefix": "db1p",
-	// 	"body": [
-	// 		"cerr <<\"$1:\\n\";",
-	// 		"for (auto x: $1) {cerr <<\"(\"<< x.first <<\",\"<< x.second <<\")\";} cerr << '\\n' ;"
-	// 	],
-	// 	"description": "debug_1"
-	// },
+	"debug_1_map<key,vector>":{
+		"prefix": "db1map<key,vector>",
+		"body": [
+			"cerr <<\"$1:\\n\";",
+			"for (auto [key,vec]: $1) {",
+			"  cerr << key<<\":{\";",
+			"  for (auto x: vec) cerr << x$2 <<\",\";",
+			"  cerr <<\"}\\n\";",
+			"} cerr << '\\n' ;"
+		],
+		"description": "debug_1_map<key,vector>"
+	},
 
-	// "debug_2":{
-	// 	"prefix": "db2",
-	// 	"body": [
-	// 		"cerr <<\"$1:\\n\";",
-	// 		"for (auto x: $1){for (auto y: x) cerr << y$2 <<\" \";cerr << '\\n' ;}cerr << '\\n' ;"
-	// 	],
-	// 	"description": "debug_2"
-	// },
+	"debug_1_pair":{
+		"prefix": "db1p",
+		"body": [
+			"cerr <<\"$1:\\n\";",
+			"for (auto x: $1) {cerr <<\"(\"<< x.first <<\",\"<< x.second <<\")\";} cerr << '\\n' ;"
+		],
+		"description": "debug_1"
+	},
 
-	// "debug_3":{
-	// 	"prefix": "db3",
-	// 	"body": [
-	// 		"cerr <<\"$1:\\n\";",
-	// 		"for (auto x: $1){",
-	// 		"  for (auto y: x){",
-	// 		"    for (auto z: y){",
-	// 		"      cerr << z$2 <<\" \";",
-	// 		"    }cerr << '\\n' ; ",
-	// 		"  }cerr << '\\n' ; ",
-	// 		"}"
-	// 	],
-	// 	"description": "debug_3"
-	// },
+	"debug_2":{
+		"prefix": "db2",
+		"body": [
+			"cerr <<\"$1:\\n\";",
+			"for (auto x: $1){for (auto y: x) cerr << y$2 <<\" \";cerr << '\\n' ;}cerr << '\\n' ;"
+		],
+		"description": "debug_2"
+	},
 
-	// "debug_line":{
-	// 	"prefix": "dbl",
-	// 	"body": [
-	// 		"cerr << \"line \" << __LINE__ << \" is OK\\n\" ; "
-	// 	],
-	// 	"description": "debug_line"
-	// },
+	"debug_3":{
+		"prefix": "db3",
+		"body": [
+			"cerr <<\"$1:\\n\";",
+			"for (auto x: $1){",
+			"  for (auto y: x){",
+			"    for (auto z: y){",
+			"      cerr << z$2 <<\" \";",
+			"    }cerr << '\\n' ; ",
+			"  }cerr << '\\n' ; ",
+			"}"
+		],
+		"description": "debug_3"
+	},
+
+	"debug_line":{
+		"prefix": "dbl",
+		"body": [
+			"cerr << \"line \" << __LINE__ << \" is OK\\n\" ; "
+		],
+		"description": "debug_line"
+	},
 
 	// 繰り返し
 
@@ -887,6 +895,13 @@
     	"  }",
 			"};",
 			"",
+			"using vpt = vector<point>;",
+			"using vvpt = vector<vpt>;",
+			"",
+			"std::ostream& operator<<(std::ostream& os, const point& p) {",
+			"\treturn os << \"(\" <<p.i << \", \" << p.j << \")\";",
+			"}",
+			""
 		], 
 		"description": "座標i,jのstruct"
 	},
@@ -1483,6 +1498,13 @@
     	"  }",
 			"};",
 			"",
+			"using vpt = vector<point>;",
+			"using vvpt = vector<vpt>;",
+			"",
+			"std::ostream& operator<<(std::ostream& os, const point& p) {",
+			"\treturn os << \"(\" <<p.i << \", \" << p.j << \")\";",
+			"}",
+			"",
 			"point getMoveCell(point nowPos, int d, int step, int h, int w){",
 			"  int I = nowPos.i, J = nowPos.j;",
 			"  int moveI = I + di[d] * step;",
@@ -1494,21 +1516,6 @@
 			""
 		],
 		"description": "moveGrid "
-	},
-
-	"getMoveCell":{
-		"prefix": "getMoveCell",
-		"body":[
-			"point getMoveCell(point nowPos, int d, int step, int h, int w){",
-			"  int I = nowPos.i, J = nowPos.j;",
-			"  int moveI = I + di[d] * step;",
-			"  int moveJ = J + dj[d] * step;",
-			"",
-			"  if(!isWithin(moveI, moveJ, h, w)) return point(-1, -1); // 枠外",
-			"  return point(moveI, moveJ);",
-		"}$0"
-		],
-		"description": "getMoveCell "
 	},
 
   "struct 2 members": {
@@ -1562,20 +1569,6 @@
       "$0"
     ],
     "description": "struct with 3 members and comparison operators"
-  },
-
-	"struct": {
-    "prefix": "struct",
-    "body": [
-      "struct $1 {",
-      "  $2 $3;",
-      "  $4 $5;",
-      "",
-      "  $1() {}",
-      "  $1($2 _$3, $4 _$5) : $3(_$3), $5(_$5) {}",
-      "};"
-    ],
-    "description": "struct with constructor"
   },
 
 	"priority_queue_shoujun":{
@@ -2654,6 +2647,28 @@
       "$0"
     ]
   },	
+
+	// グリッド 今のpointからgoalへ近づくための方向を調べる　ベース部分のみ
+	"check_dir": {
+		"prefix": "check_dir",
+		"description": "グリッド 今のpointからgoalへ近づくための方向を調べる",
+		"body": [
+			"\tint dir;",
+			"\tif(now.i<goal.i){",
+			"\t\tdir=1; // 下",
+			"\t}",
+			"\telse if(now.i>goal.i){",
+			"\t\tdir=3; // 上",
+			"\t}",
+			"\telse if(now.j<goal.j){",
+			"\t\tdir=0; // 右",
+			"\t}",
+			"\telse{",
+			"\t\tdir=2; // 左",
+			"\t}"
+    ]
+  },	
+
 
 
 }
